@@ -1,35 +1,48 @@
 import { useState } from 'react';
 import  "./App.css";
+import Tarjeta from './tarjeta';
 
 function App() {
-  const nombre = "Jose Luis Narvaez Martinez";
-  const carrera = "Ingenieria en Sistemas Computacionales";
-  const edad = 20;
-  const mensaje = edad >= 18 ? "Eres mayorcito" : "Tas peque";
+  const personas = [
+    {
+      nombre: "Jose Luis Narvaez Martinez",
+      carrera: "Ingenieria en Sistemas Computacionales",
+      edad: 20,
+      imagen: "/images/Ich.jpeg"
+    },
+    {
+      nombre: "Yanely Jimenez Ramos",
+      carrera: "Diseño Grafico",
+      edad: 20,
+      imagen: "/images/Yane.jpeg"
+    },
+    {
+      nombre: "Julian Emmanuel Hernandez",
+      carrera: "Ingenieria en Sistemas Computacionales",
+      edad: 20,
+      imagen: "/images/Julian.jpg"
+    },
+    {
+      nombre: "Misiso",
+      carrera: "Ingenieria en gato tarugo",
+      edad: 0,
+      imagen: "/images/Misiso.jpeg"
+    }
+  ];
 
   return (
-    <div className="contenedor">
-      <div className='tarjeta'>
-        <h1>Mi perfil</h1>
-
-        <img 
-          src="/images/Ich.jpeg" 
-          alt="Mi foto"
-          className='imagen'
-        />
-        <p>
-          <strong>Nombre:</strong> {nombre}
-        </p>
-        <p>
-          <strong>Carrera:</strong> {carrera}
-        </p>
-        <p>
-          <strong>Edad:</strong> {edad}
-        </p>
-        <p>
-          {mensaje}
-        </p>
-      </div>
+    <div className='contenedor'>
+      {
+        personas.map((persona, index) => (
+          <Tarjeta
+            key={index}
+            nombre={persona.nombre}
+            carrera={persona.carrera}
+            edad={persona.edad}
+            imagen={persona.imagen}
+          />
+        ))
+      }
     </div>
   );
 }
